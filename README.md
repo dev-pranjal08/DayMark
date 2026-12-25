@@ -1,4 +1,4 @@
-# Daymark
+# DayMark
 
 A local-first personal productivity web app for daily work logs, tasks, time-blocked planning, custom-unit habits with streaks & reminders, and visual analytics.
 
@@ -18,23 +18,50 @@ Runs **100% in your browser** via `localStorage` — no backend, account, or API
 
 ---
 
-## Quick Start
+## Installation Guide
 
-**Prerequisites:** Node.js (LTS recommended) and npm — or [Bun](https://bun.sh) (`bun.lock` is included).
+### 1. Prerequisites
+
+Install **Node.js LTS** (includes `npm`) or **[Bun](https://bun.sh)** (`bun.lock` is included):
+
+- **Windows:** `winget install --id OpenJS.NodeJS.LTS --source winget`
+- **macOS (Homebrew):** `brew install node` *(or `brew install oven-sh/bun/bun` for Bun)*
+- **All platforms:** Download Node.js LTS from [nodejs.org](https://nodejs.org/)
+- **Verify:** Restart your terminal and run `node -v` and `npm -v` (or `bun -v`)
+
+### 2. Clone the Repository
 
 ```bash
-# 1. Clone and enter the project
-git clone <repository-url>
+git clone https://github.com/dev-pranjal08/DayMark.git
 cd DayMark
-
-# 2. Install dependencies
-npm install --legacy-peer-deps   # or: bun install
-
-# 3. Start the dev server
-npm run dev                      # http://localhost:3000
 ```
 
-> **No `.env` or API key needed.** `.env.example` and starter packages (`@google/genai`, `express`, `dotenv`) are unused remnants from the project template; Daymark makes no external API calls.
+### 3. Install Dependencies (Choose a Mode)
+
+| Mode | Command | When to Use |
+| --- | --- | --- |
+| **npm (standard)** | `npm install` | Default local setup |
+| **npm (clean / exact lockfile)** | `npm ci` | Fresh install matching `package-lock.json` |
+| **Bun** | `bun install` | Faster install using `bun.lock` |
+
+> **macOS / Linux:** All commands above work identically in Terminal (`zsh`/`bash`), including `npm run clean`.
+>
+> **Windows PowerShell tip:** If `npm.ps1 cannot be loaded` appears, use `npm.cmd` and `npx.cmd` instead (for example, `npm.cmd install`).
+>
+> **No `.env` or API key needed:** `.env.example` and starter packages (`@google/genai`, `express`, `dotenv`) are unused remnants from the project template; DayMark makes no external API calls.
+
+### 4. Verify & Run
+
+```bash
+# Start the dev server (http://localhost:3000)
+npm run dev
+
+# Optional: type-check and run unit tests
+npm run lint
+npx tsx --test src/utils/logic.test.ts
+```
+
+For a production build, run `npm run build` followed by `npm run preview`.
 
 ---
 
@@ -63,6 +90,7 @@ React 19 · TypeScript 7 · Vite 8 · Tailwind CSS v4 · Recharts 3 · Lucide Re
 DayMark/
 ├── index.html          # Entry point & Google Fonts
 ├── package.json        # Dependencies & scripts
+├── package-lock.json   # npm lockfile (bun.lock also included)
 ├── vite.config.ts      # Vite + React + Tailwind v4 config
 ├── tsconfig.json       # TypeScript config
 ├── PROJECT_GUIDE.md    # Detailed beginner's guide
@@ -95,10 +123,9 @@ DayMark/
 
 | Issue | Fix |
 | --- | --- |
-| `node` / `npm` not found | Install Node.js LTS from [nodejs.org](https://nodejs.org/) and restart your terminal |
+| `node` / `npm` not found | Install Node.js LTS and restart your terminal |
 | `npm.ps1 cannot be loaded` (PowerShell) | Run `npm.cmd` / `npx.cmd` instead of `npm` / `npx` |
-| `ERESOLVE` conflict on `npm install` | Use `npm install --legacy-peer-deps` (`esbuild@^0.25.0` vs `vite@8` optional peer) |
-| Missing `react-is` error in Vite | Run `npm install react-is@^19.3.1 --legacy-peer-deps` (already saved in `package.json`) |
+| `ERESOLVE` conflict on older clones | Update `package.json` (`esbuild@^0.28.0` & `react-is@^19.3.1`) or run `npm install --legacy-peer-deps` |
 | Port `3000` already in use | Run `npx vite --port=3001 --host=0.0.0.0` |
 | `npm run clean` fails in PowerShell | Run `Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue` |
 | Reset app data | Use **Settings** in the app, or clear `localStorage` for `localhost:3000` |
