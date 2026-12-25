@@ -1,0 +1,6 @@
+{
+  "name": "Daymark",
+  "description": "An OLED black, iOS-inspired daily productivity OS for work records, to-do lists, time-blocked planning, customizable habits with streaks and reminders, and visual analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

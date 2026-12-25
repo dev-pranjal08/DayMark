@@ -1,0 +1,365 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ===========================
+   Semantic Theme Tokens
+   =========================== */
+:root {
+  color-scheme: light;
+  /* Light Mode — Soft Warm Stone & Matte White */
+  --bg-canvas: #F6F4F1;
+  --bg-sidebar: rgba(250, 249, 247, 0.90);
+  --surface-1: #FFFFFF;
+  --surface-2: #F0EDE8;
+  --surface-3: #E6E1DA;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --border-subtle: rgba(28, 22, 18, 0.055);
+  --border-strong: rgba(28, 22, 18, 0.11);
+
+  --text-primary: #1B1815;
+  --text-secondary: #625B54;
+  --text-tertiary: #8B827A;
+
+  --ring-track: rgba(28, 22, 18, 0.075);
+  --bar-track: rgba(28, 22, 18, 0.075);
+  --card-shadow: 0 8px 24px -18px rgba(28, 22, 18, 0.12), 0 1px 2px rgba(28, 22, 18, 0.03);
+  --hover-tint: rgba(28, 22, 18, 0.035);
+  --glow-opacity: 0.07;
+
+  /* Default Accent — Soft Burnt Terracotta (subtle touch, flat) */
+  --accent: #D96226;
+  --accent-end: #D96226;
+  --accent-soft: rgba(217, 98, 38, 0.10);
+  --accent-border: rgba(217, 98, 38, 0.24);
+  --accent-glow: rgba(217, 98, 38, 0.22);
+  --accent-ink: #FFFFFF;
+
+  --status-success: #249A52;
+  --status-warning: #C77D16;
+  --status-danger: #C93A32;
+}
+
+.dark {
+  color-scheme: dark;
+  /* Dark Mode — Soft Matte Charcoal Obsidian (matches reference) */
+  --bg-canvas: #0D0C0B;
+  --bg-sidebar: rgba(16, 15, 14, 0.96);
+  --surface-1: #161412;
+  --surface-2: #1E1C19;
+  --surface-3: #272420;
+  --surface-glass: rgba(18, 16, 14, 0.84);
+  --border-subtle: rgba(255, 246, 238, 0.05);
+  --border-strong: rgba(255, 246, 238, 0.10);
+
+  --text-primary: #F2EEE9;
+  --text-secondary: #9E958D;
+  --text-tertiary: #706861;
+
+  --ring-track: rgba(255, 246, 238, 0.075);
+  --bar-track: rgba(255, 246, 238, 0.08);
+  --card-shadow: 0 12px 28px -22px rgba(0, 0, 0, 0.65);
+  --hover-tint: rgba(255, 246, 238, 0.045);
+  --glow-opacity: 0.11;
+
+  --status-success: #45B86E;
+  --status-warning: #D8943A;
+  --status-danger: #DC5A52;
+}
+
+/* ===========================
+   Customizable Accent Palettes (Soft Matte, Flat)
+   =========================== */
+[data-accent="ember"] {
+  --accent: #D96226;
+  --accent-end: #D96226;
+  --accent-soft: rgba(217, 98, 38, 0.11);
+  --accent-border: rgba(217, 98, 38, 0.28);
+  --accent-glow: rgba(217, 98, 38, 0.20);
+  --accent-ink: #FFFFFF;
+}
+
+[data-accent="amber"] {
+  --accent: #C98A2C;
+  --accent-end: #C98A2C;
+  --accent-soft: rgba(201, 138, 44, 0.12);
+  --accent-border: rgba(201, 138, 44, 0.28);
+  --accent-glow: rgba(201, 138, 44, 0.18);
+  --accent-ink: #17120A;
+}
+
+[data-accent="cobalt"] {
+  --accent: #3B82F6;
+  --accent-end: #3B82F6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --accent-border: rgba(59, 130, 246, 0.28);
+  --accent-glow: rgba(59, 130, 246, 0.18);
+  --accent-ink: #FFFFFF;
+}
+
+[data-accent="jade"] {
+  --accent: #229B72;
+  --accent-end: #229B72;
+  --accent-soft: rgba(34, 155, 114, 0.12);
+  --accent-border: rgba(34, 155, 114, 0.28);
+  --accent-glow: rgba(34, 155, 114, 0.18);
+  --accent-ink: #FFFFFF;
+}
+
+[data-accent="violet"] {
+  --accent: #7F63CF;
+  --accent-end: #7F63CF;
+  --accent-soft: rgba(127, 99, 207, 0.12);
+  --accent-border: rgba(127, 99, 207, 0.28);
+  --accent-glow: rgba(127, 99, 207, 0.18);
+  --accent-ink: #FFFFFF;
+}
+
+[data-accent="coral"] {
+  --accent: #D6576E;
+  --accent-end: #D6576E;
+  --accent-soft: rgba(214, 87, 110, 0.12);
+  --accent-border: rgba(214, 87, 110, 0.28);
+  --accent-glow: rgba(214, 87, 110, 0.18);
+  --accent-ink: #FFFFFF;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  p, span, button, input, select, textarea {
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  input, select, textarea {
+    color: var(--text-primary);
+  }
+
+  option {
+    background-color: var(--surface-1);
+    color: var(--text-primary);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Signature Surface Cards */
+.dm-card {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: background-color 220ms ease, border-color 220ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-card-glow {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.dm-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at 92% 0%,
+    var(--accent-glow),
+    transparent 65%
+  );
+  opacity: var(--glow-opacity);
+}
+
+.dm-card-glow-soft {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.dm-card-glow-soft::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    210px circle at 50% -8%,
+    var(--accent-glow),
+    transparent 70%
+  );
+  opacity: calc(var(--glow-opacity) * 0.85);
+}
+
+.dm-glass {
+  background-color: var(--surface-glass);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+}
+
+.dm-input {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.dm-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.dm-input:focus {
+  border-color: var(--accent-border);
+  outline: none;
+}
+
+.dm-accent-btn {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, opacity 160ms ease;
+}
+
+.dm-accent-btn:hover {
+  filter: brightness(1.07);
+}
+
+.dm-accent-btn:active {
+  transform: scale(0.97);
+}
+
+.dm-subtle-btn {
+  background-color: var(--surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 160ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dm-subtle-btn:hover {
+  background-color: var(--surface-3);
+}
+
+.dm-subtle-btn:active {
+  transform: scale(0.98);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth Compositor-Only Animations */
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.9; }
+}
+
+.animate-view-in {
+  animation: viewIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-down {
+  animation: slideDown 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
